@@ -1,0 +1,237 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JAMAR - Conectando Productores y Consumidores</title>
+    <style>
+        /* Estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fefefe;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, #ff9800, #fdd835, #1976d2);
+            color: white;
+            text-align: center;
+            padding: 50px 20px 60px; /* más abajo para separar */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        header h1 {
+            font-size: 3.5rem; /* un poco más grande */
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        header img.logo {
+            max-width: 220px; /* aumenté el tamaño */
+            margin: 15px auto 10px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            display: block;
+        }
+        header img.socios {
+            max-width: 90%;
+            max-height: 300px;
+            margin: 20px auto 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: block;
+            object-fit: contain;
+        }
+        header p {
+            font-style: italic;
+            font-size: 1.3rem;
+            margin-top: 12px;
+            font-weight: 500;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        /* Secciones */
+        section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #1976d2;
+            border-bottom: 4px solid #ff9800;
+            display: inline-block;
+            padding-bottom: 7px;
+            font-weight: 700;
+        }
+        section p {
+            font-size: 1.15rem;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+        /* Productos */
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* un poco más ancho */
+            gap: 30px;
+            margin-top: 35px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+        }
+        .card img {
+            width: 100%;
+            height: 180px; /* Puedes ajustar esta altura como prefieras */
+            object-fit: contain; /* Aquí está el ajuste clave */
+            background: #fff; /* Fondo blanco para armonía */
+            padding: 12px 8px; /* Espacio para que la imagen no pegue a los bordes */
+            border-radius: 10px 10px 0 0;
+            display: block;
+        }
+        .card h3 {
+            background-color: #1976d2;
+            color: white;
+            margin: 0;
+            padding: 12px;
+            font-size: 1.2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        /* Formulario */
+        form {
+            background: #f9f9f9;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            max-width: 600px;
+            margin: 40px auto 60px;
+        }
+        form h2 {
+            color: #1976d2;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            border: 1.8px solid #ccc;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+        form input:focus, form textarea:focus {
+            border-color: #ff9800;
+            outline: none;
+        }
+        form button {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 700;
+        }
+        form button:hover {
+            background-color: #f57c00;
+        }
+        /* Footer */
+        footer {
+            background-color: #1976d2;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 70px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JAMAR</h1>
+        <img src="/imagenes/logo jamar.jpg" alt="Logo JAMAR" class="logo" />
+        <img src="/imagenes/socios.jpg" alt="Socios JAMAR" class="socios" />
+        <p>Del campo, ¡a su hogar...!</p>
+    </header>
+    <section>
+        <h2>MISIÓN</h2>
+        <p>
+            Nuestra misión es conectar a los productores locales directamente con el cliente consumidor, asegurando la calidad y accesibilidad de los productos alimenticios sin intermediarios y al menor precio.
+        </p>
+    </section>
+    <section>
+        <h2>VISIÓN</h2>
+        <p>
+            Ser reconocida como la empresa líder en el sector alimentario en Ecuador, destacándose por su aceptación y credibilidad entre los consumidores. Se busca generar confianza al ofrecer productos de calidad, cantidad y a menor precio, que lleguen a las mesas de las familias ecuatorianas y del mundo.
+        </p>
+    </section>
+    <section>
+        <h2>MARCAS COMERCIALIZADAS Y PRODUCTOS</h2>
+        <div class="productos">
+            <div class="card" onclick="mostrarContacto()">
+                <img src="/imagenes/producto 2.jpg" alt="Imagen de Jamar Cárnicos" />
+                <h3>Jamar Cárnicos</h3>
+            </div>
+            <div class="card" onclick="mostrarContacto()">
+                <img src="/imagenes/producto 1.jpg" alt="Logo de Royal Sea Food" />
+                <h3>Royal Sea Food</h3>
+            </div>
+            <div class="card" onclick="mostrarContacto()">
+                <img src="/imagenes/pruducto 3.jpg" alt="Logo de Natural Coco" />
+                <h3>Natural Coco</h3>
+            </div>
+            <div class="card" onclick="mostrarContacto()">
+                <img src="/imagenes/producto 4.jpg" alt="Logo de Vida Divina" />
+                <h3>Vida Divina</h3>
+            </div>
+            <div class="card" onclick="mostrarContacto()">
+                <img src="/imagenes/producto 5.jpg" alt="Logo de Omnilife" />
+                <h3>Omnilife</h3>
+            </div>
+            <div class="card" onclick="mostrarContacto()">
+                <img src="/imagenes/pruducto%206.jpg" alt="Logo de Herbalife Nutrition" />
+                <h3>Herbalife Nutrition</h3>
+            </div>
+        </div>
+    </section>
+    <section>
+        <form action="https://formspree.io/f/xqadaelo" method="POST">
+            <h2>Contáctanos</h2>
+            <input type="text" name="nombre" placeholder="Tu nombre" required />
+            <input type="email" name="email" placeholder="Tu correo electrónico" required />
+            <textarea name="mensaje" placeholder="Escribe tu mensaje" rows="5" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+    <footer>
+        <p>Calderón, OE 12-32 Av. 25 de noviembre y María Isabel de Santiago</p>
+        <p>© 2025 JAMAR. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+        function mostrarContacto() {
+            alert("Para solicitar nuestros productos, por favor contáctanos mediante el formulario inferior o al WhatsApp: 0962632901");
+        }
+    </script>
+</body>
+</html>
